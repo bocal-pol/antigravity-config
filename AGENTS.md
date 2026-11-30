@@ -431,6 +431,15 @@ CI should never be the first place a locally-catchable problem is discovered. Ru
 validation script, test suite, or lint available for the repository before pushing a branch meant
 for a PR — never push "to see if CI passes."
 
+- **Local checks must pass before any `git push` and any PR creation.** Run
+  `bash .agents/scripts/pr-gate.sh` from the repository. It runs the checks declared in
+  `.claude/pr-checks.json` (an empty list is valid only with a `reason` field), or detects
+  `npm test`/`lint`, `composer test`, `pytest`, `dotnet test`. It refuses a dirty working tree and
+  a repository with no declared check. On success it writes a stamp linked to the current commit
+  (`.git/claude-pr-gate/`). A new commit makes the stamp invalid: run the script again. No
+  exemption exists. Never forge the stamp and never weaken `pr-checks.json` to pass. The hook
+  `.agents/scripts/pre-tool-use.sh` (section 4) enforces this rule where the IDE runs it — see
+  `PORTING-NOTES.md` for the unconfirmed hook support.
 - **Run every check BEFORE the first push.** CI and review confirm a result. They do not find the
   defects. For a visual change, run the full matrix locally: each themed app × light and dark × 390
   and 1440 px × each screen the change touches. A regression test is valid only if you saw it fail

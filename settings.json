@@ -55,7 +55,7 @@
     ],
     "PreToolUse": [
       {
-        "matcher": "Bash|PowerShell",
+        "matcher": "Bash|PowerShell|Write|Edit",
         "hooks": [
           { "type": "command", "command": "bash .agents/scripts/pre-tool-use.sh" }
         ]
