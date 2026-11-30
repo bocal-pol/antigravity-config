@@ -1,0 +1,5 @@
+{
+  "checks": [
+    "bash .agents/scripts/test-pr-gate.sh"
+  ]
+}
