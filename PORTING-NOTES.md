@@ -221,3 +221,18 @@ opinions to Codex (OpenAI). The maintainer decided to include them in this mirro
 The skill reads Claude Code transcripts in `~/.claude/projects/*/*.jsonl`. Antigravity has no known
 equivalent store, so the script finds nothing there. The skill is useful only on a machine that also
 runs Claude Code. The report goes to Notion through the `notion` MCP server, registered by `install.ps1`.
+
+## 2026-11-30 — Lock: green local checks before push and PR
+
+The source repository now blocks `git push` and PR creation until the local checks pass on the
+current commit. Ported files: `.agents/scripts/pr-gate.sh` (runs the checks and writes a stamp
+linked to the SHA of HEAD), section 4 of `.agents/scripts/pre-tool-use.sh` (refuses the action
+without a valid stamp), `.agents/scripts/test-pr-gate.sh` (37 regression tests), and
+`.claude/pr-checks.json` (the checks of this repository). The file name `.claude/pr-checks.json`
+stays the same as in the source, so that `pr-gate.sh` is identical in both repositories.
+
+- **Unconfirmed**: the lock works only if Antigravity runs `pre-tool-use.sh` before each shell
+  command and honors exit code 2. This is the same open question as for the other hook scripts. If
+  Antigravity does not run the hook, the rule stays a written rule (see `AGENTS.md`). The agent must
+  still run `bash .agents/scripts/pr-gate.sh` first.
+- `pr-gate.sh` itself works without any hook: run it by hand before each push.

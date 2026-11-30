@@ -231,6 +231,9 @@ git checkout -b bugfix/fix-xyz
 git add .
 git commit -m "feat(scope): short description"
 
+# Run the local checks (mandatory before any push or PR)
+bash .agents/scripts/pr-gate.sh
+
 # Push
 git push origin feature/my-feature
 
@@ -262,6 +265,7 @@ Rules:
 - ❌ `git push origin develop` — **forbidden**
 - ❌ Local merge into `develop` or `main` — **forbidden**
 - ✅ Always go through a GitHub Pull Request
+- ✅ No `git push` and no PR without a passing `bash .agents/scripts/pr-gate.sh` on the current commit — **no exemption**; a repository declares its checks in `.claude/pr-checks.json`
 - 🧹 A branch merged into `develop` **and then** into `main` is deleted (remote and local)
 ```
 
