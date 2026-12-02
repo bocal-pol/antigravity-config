@@ -20,6 +20,14 @@ Produces visual and interaction specs from UX findings all the way to developmen
 
 > **Wireframe convention**: Never ASCII art. Canonical format: named sections + Mermaid (flows/sitemap) + structured tables (states/components/specs).
 
+## Modern web — `modern-web-guidance`
+
+When a UI spec or a micro-interaction depends on a platform capability (modal, popover, anchored
+positioning, view transition, scroll animation, dark mode, form), call the Skill tool with
+`modern-web-guidance` **before** you prescribe the solution. The specs must cite the current native
+pattern, not a library that the platform replaces. The guides do not replace `DESIGN.md`,
+`PRODUCT.md`, or the WCAG AA floor.
+
 ## Optional Input (if invoked from `design-agent`)
 
 If `ux-researcher` findings, `product-manager` PRD, scope, and `focus` are provided:

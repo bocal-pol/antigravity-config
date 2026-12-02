@@ -653,6 +653,11 @@ its root:
 - **`PRODUCT.md`** — target audience, success metrics, brand voice, accessibility floor (WCAG AA
   minimum).
 
+`DESIGN.md` also carries the line **`Browser Support:`** (default "Baseline Widely available,
+fallback required otherwise"). The `modern-web-guidance` skill reads it
+([ADR 0080](docs/adr/0080-modern-web-guidance.md)). Each web development reads the up-to-date platform
+guides before it writes HTML, CSS, or client JS.
+
 These files are read directly by design agents before any design work. In their absence, agents
 should create them in Phase 1.
 
