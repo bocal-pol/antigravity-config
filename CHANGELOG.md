@@ -13,6 +13,12 @@ be added or enriched without being a breaking change.
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-02
+
+All that shipped after 1.5.0: three new safeguards (payments, local checks before push, modern web), a Git
+workflow where GitHub carries only `develop` and `main`, and several skills. No breaking change: no
+`team-dev` mode, skill, or agent is removed or renamed.
+
 ### Added
 
 - **`modern-web-guidance` skill and `team-dev --modern-web` mode (ADR 0080).** It reads the up-to-date web guides of Google Chrome (about 215 guides: HTML, CSS, client JS, accessibility, forms, performance, security) **before** web code is written. It replaces obsolete patterns and avoids a dependency that the platform replaces. It wraps the official CLI `modern-web-guidance` (Apache-2.0): **pinned** version (`1.0.3`, never `@latest`), Google **telemetry always off** (`DISABLE_TELEMETRY=1`), generic search queries, consent before the first call (key `cli:modern-web-guidance`), Node 22+ checked by `install.ps1` and `install.sh` (phase 4d). No guide is copied into the repository. Wired into `frontend-agent`, `react-developer`, `angular-developer`, `ux-designer`, `web-vanilla`, and `team-dev` (Phase 0d). `team-dev --modern-web` runs `legacy-scan` read-only, with a report before any change. The guide is data: the project rules (Lucide, cookies, WCAG AA) win. A `Browser Support:` line is added to `DESIGN.md`. Credit in `CREDITS.md`.
