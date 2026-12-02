@@ -23,6 +23,15 @@ be added or enriched without being a breaking change.
 
 ### Changed
 
+- **Git workflow: GitHub now carries only `develop` and `main` (ADR 0079, replaces the branches and PR of ADR 0020).**
+  Work is integrated locally into `develop`. `develop` is pushed from `develop` after a green `pr-gate.sh`.
+  One `develop` → `main` PR for each batch, opened only if the tests are green locally. Work branches stay
+  local. `pre-tool-use.sh` now refuses the push of any other branch, the push of `develop` from another
+  branch, and a PR opened from a branch other than `develop`. `settings.json` no longer denies
+  `git push origin develop*`. Updated: `AGENTS.md`, `CONTRIBUTING.md` (outside contributors keep the fork
+  flow), `git-workflow` (the `pre-commit` hook blocks only `main`; `develop` needs no required PR),
+  `ship-chain`, `sync-claude-home`, `fix-until-green`, `test-pr-gate.sh`. Reason: one CI run for each
+  batch instead of three to four for each work item.
 - **`imagine`: Gemini prompt by default.** The skill now writes a prompt ready to paste into Gemini and generates nothing. HF generation and other targets (Midjourney, Flux, SDXL) need an explicit request.
 - **`threat-intelligence`: scheduled mode.** A new mode for an agent that runs alone at each run: fixed window when no state exists, short report sorted by priority, no backlog write, no question to the user.
 - **Git workflow (`AGENTS.md`): batched local validation before push.** Run every check locally before the first
