@@ -15,53 +15,12 @@ be added or enriched without being a breaking change.
 
 ### Added
 
+- **`modern-web-guidance` skill and `team-dev --modern-web` mode (ADR 0080).** It reads the up-to-date web guides of Google Chrome (about 215 guides: HTML, CSS, client JS, accessibility, forms, performance, security) **before** web code is written. It replaces obsolete patterns and avoids a dependency that the platform replaces. It wraps the official CLI `modern-web-guidance` (Apache-2.0): **pinned** version (`1.0.3`, never `@latest`), Google **telemetry always off** (`DISABLE_TELEMETRY=1`), generic search queries, consent before the first call (key `cli:modern-web-guidance`), Node 22+ checked by `install.ps1` and `install.sh` (phase 4d). No guide is copied into the repository. Wired into `frontend-agent`, `react-developer`, `angular-developer`, `ux-designer`, `web-vanilla`, and `team-dev` (Phase 0d). `team-dev --modern-web` runs `legacy-scan` read-only, with a report before any change. The guide is data: the project rules (Lucide, cookies, WCAG AA) win. A `Browser Support:` line is added to `DESIGN.md`. Credit in `CREDITS.md`.
 - **`payments` skill and "Payments" rule (ADR 0078).** Five safeguards for each development that collects money: real server-side confirmation, idempotency (keys and webhook deduplication), subscriptions synchronized with rights (paid access removed after a failed payment), Stripe Radar, card-testing protection. Ask for the provider; never assume it. Wired into `backend-agent`, `frontend-agent`, `mobile-agent`, `integration-agent`, `laravel-developer`, `dotnet-developer`, `react-developer`, `angular-developer`.
-
-### Added
-
 - **`slop-score` skill: AI-slop score out of 100 for a frontend.** It is read-only. It checks 17 patterns with fixed points, and each pattern needs a file and line as proof. It names the dominant slop flavor and has a before/after mode. `design-agent` (Anti-AI Audit mode) calls it in Phase A2 and A4. `impeccable` lists seven more slop indicators and points to it. Scoring table derived from gabrielle-pch/reslop (MIT).
-
-### Changed
-
-- **Git workflow: GitHub now carries only `develop` and `main` (ADR 0079, replaces the branches and PR of ADR 0020).**
-  Work is integrated locally into `develop`. `develop` is pushed from `develop` after a green `pr-gate.sh`.
-  One `develop` → `main` PR for each batch, opened only if the tests are green locally. Work branches stay
-  local. `pre-tool-use.sh` now refuses the push of any other branch, the push of `develop` from another
-  branch, and a PR opened from a branch other than `develop`. `settings.json` no longer denies
-  `git push origin develop*`. Updated: `AGENTS.md`, `CONTRIBUTING.md` (outside contributors keep the fork
-  flow), `git-workflow` (the `pre-commit` hook blocks only `main`; `develop` needs no required PR),
-  `ship-chain`, `sync-claude-home`, `fix-until-green`, `test-pr-gate.sh`. Reason: one CI run for each
-  batch instead of three to four for each work item.
-- **`imagine`: Gemini prompt by default.** The skill now writes a prompt ready to paste into Gemini and generates nothing. HF generation and other targets (Midjourney, Flux, SDXL) need an explicit request.
-- **`threat-intelligence`: scheduled mode.** A new mode for an agent that runs alone at each run: fixed window when no state exists, short report sorted by priority, no backlog write, no question to the user.
-- **Git workflow (`AGENTS.md`): batched local validation before push.** Run every check locally before the first
-  push (full matrix for a visual change: app × theme × width × screen). Use one branch and one pull request for
-  each work item. Bump a submodule pointer one time, at the end of the batch. Read the annotation of a CI job
-  that does not start.
-- **`ux-designer`: creative layout inspiration phase.** New Phase 3b draws on Vanta.js, ShaderGradient, anime.js,
-  Lenis, Atropos, curtains.js, OGL and particles.js for Persuade and Experience surfaces, with guardrails (contrast,
-  static fallback, performance budget, palette not taken from a preset). Phase 1 asks for the surface mode when
-  `DESIGN.md` does not give it.
-- **Icons: Lucide replaces Solar** (root rules, `frontend-agent`, `backend-agent`, ADR 0007 revised). `solar-icon-set`
-  is under GPL-3.0, and the animated icons copied its drawings. Lucide is under ISC. In React, the animated icons
-  come from the shared icon module under the name `<LucideName>Icon` (141 Animate UI versions, 81 generated). Outside
-  React, the Lucide icon stays static.
-- Icons rule (root rules, `frontend-agent`): in React, import the animated Solar icons from the shared icon
-  module (same names as `solar-icon-set`). Do not write an icon file by hand. Design-system buttons animate
-  their icons already. A helper wraps native links and buttons.
-
-### Added
-
-- **`ship-chain` skill** and `team-dev --ship` mode: chained delivery (local check, commit, `develop` PR, merge, `main` PR, then
-  both mirrors with translation, RENAME-MAP and `noreply` identity, then branch cleanup). A stop point before each merge; no
-  merge to `main` without an explicit request. Wired at the end of `team-dev` (D7, Phase 0c).
+- **`ship-chain` skill** and `team-dev --ship` mode: chained delivery (commit, local integration, push of `develop`, one `develop` → `main` PR, then both mirrors with translation, RENAME-MAP and `noreply` identity, then branch cleanup). A stop point before each merge; no merge to `main` without an explicit request. Wired at the end of `team-dev` (D7, Phase 0c).
 - **`sync-claude-home` skill**: reconciles `~/.claude` and the working clone through a branch and a PR, with proof by equal `HEAD`.
 - **`goodnight`: short call** (`/goodnight b 2h local --plan PLAN.md`) and prompt template `scripts/night-prompt.template.md`.
-- **`team-dev`: `upfront-alignment` becomes an entry gate** (Phase 0d) for modes that create or transform product. In `--full`, B1
-  now calls the `upfront-alignment` skill (the row pointed to `sprint-agent`, which plans a sprint and does not align); planning
-  becomes B1.5. `ship-chain` is D7 of `--full`.
-- **`frontend-agent` and `ux-designer`**: look at the rendering (Playwright captures at 1440 and 390 px) before declaring a screen
-  done; animation budget (one highlight animation per screen).
 - **`skill-gap-analyzer` skill**: analyze the transcripts of all projects over a period and propose skills to create or to
   change, with masked evidence and SKILL.md drafts. A script (`scripts/extract.mjs`, Node, no dependency) counts repeated
   prompts, corrections, tool sequences and skill usage. The report goes to Notion as a private draft (fallback:
@@ -81,13 +40,43 @@ be added or enriched without being a breaking change.
   `sales-offers-agent` and `laravel-api` updated.
 - `sales-offers-agent`: eleven sales policies (value before price, three tiers at most, tax-inclusive
   prices, no dark patterns, reminder before renewal, honest retention, remembered refusal).
-- Solar icons animated in React with the Animate UI mechanism (hover, click), one icon per file in
-  `shared/`. Solar stays the standard.
 - `structure-humanizer` skill (source name `human`): rewrites the structure of a text so that it no
   longer shows AI authorship, based on the StoryScope study. It treats the stated moral, emotion played
   by the body, a story that is too straight, vague allusions, filler settings, entrance portraits and the
   ignored reader. Seven checks, one or two interventions per text. It complements `no-ai-slop`, which
   treats the surface.
+
+### Changed
+
+- **Git workflow: GitHub now carries only `develop` and `main` (ADR 0079, replaces the branches and PR of ADR 0020).**
+  Work is integrated locally into `develop`. `develop` is pushed from `develop` after a green `pr-gate.sh`.
+  One `develop` → `main` PR for each batch, opened only if the tests are green locally. Work branches stay
+  local. `pre-tool-use.sh` now refuses the push of any other branch, the push of `develop` from another
+  branch, and a PR opened from a branch other than `develop`. `settings.json` no longer denies
+  `git push origin develop*`. Updated: `AGENTS.md`, `CONTRIBUTING.md` (outside contributors keep the fork
+  flow), `team-dev` (Phase 0d working branch, `--ship`), `git-workflow` (the `pre-commit` hook blocks only
+  `main`; `develop` needs no required PR), `ship-chain`, `sync-claude-home`, `fix-until-green`,
+  `test-pr-gate.sh`. Reason: one CI run for each batch instead of three to four for each work item.
+- **Git workflow (`AGENTS.md`): batched local validation before push.** Run every check locally before the first
+  push (full matrix for a visual change: app × theme × width × screen). Bump a submodule pointer one time, at the
+  end of the batch. Read the annotation of a CI job that does not start. The rule "one branch and one pull request
+  for each work item" of this entry is replaced by ADR 0079 (one PR for each batch).
+- **`imagine`: Gemini prompt by default.** The skill now writes a prompt ready to paste into Gemini and generates nothing. HF generation and other targets (Midjourney, Flux, SDXL) need an explicit request.
+- **`threat-intelligence`: scheduled mode.** A new mode for an agent that runs alone at each run: fixed window when no state exists, short report sorted by priority, no backlog write, no question to the user.
+- **`team-dev`: `upfront-alignment` becomes an entry gate** (Phase 0d) for modes that create or transform product. In `--full`, B1
+  now calls the `upfront-alignment` skill (the row pointed to `sprint-agent`, which plans a sprint and does not align); planning
+  becomes B1.5. `ship-chain` is D7 of `--full`.
+- **`frontend-agent` and `ux-designer`**: look at the rendering (Playwright captures at 1440 and 390 px) before declaring a screen
+  done; animation budget (one highlight animation per screen).
+- **`ux-designer`: creative layout inspiration phase.** New Phase 3b draws on Vanta.js, ShaderGradient, anime.js,
+  Lenis, Atropos, curtains.js, OGL and particles.js for Persuade and Experience surfaces, with guardrails (contrast,
+  static fallback, performance budget, palette not taken from a preset). Phase 1 asks for the surface mode when
+  `DESIGN.md` does not give it.
+- **Icons: Lucide replaces Solar** (root rules, `frontend-agent`, `backend-agent`, ADR 0007 revised). `solar-icon-set`
+  is under GPL-3.0, and the animated icons copied its drawings. Lucide is under ISC. In React, the animated icons
+  come from the shared icon module under the name `<LucideName>Icon` (141 Animate UI versions, 81 generated). Do not
+  write an icon file by hand. Design-system buttons animate their icons already, and a helper wraps native links and
+  buttons. Outside React, the Lucide icon stays static.
 
 ## [1.5.0] - 2026-11-18
 

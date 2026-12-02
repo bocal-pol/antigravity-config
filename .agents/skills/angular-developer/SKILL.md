@@ -47,6 +47,18 @@ converts it into a UI Model before the store or the component ever sees it.
 - **When to create a DTO**: every endpoint called from the app, every payload sent to the backend.
 - **Full detail (optional Zod, advanced mapping, versioning)** → see the `dto-architect` skill.
 
+## 🌐 Modern web — skill `modern-web-guidance`
+
+Before you write HTML, CSS, or client JS for a platform capability (modal, popover, table, form,
+dark mode, view transitions, scroll animation, perceived performance): **call the Skill tool with
+`modern-web-guidance`**. It searches and reads the up-to-date guide. Adapt it to Angular and keep the
+feature: bind a recent HTML attribute with `[attr.*]`, do not remove it. Call `showModal()` through
+`viewChild` or `ElementRef`. Use unique identifiers and `anchor-name` values for each instance.
+Guard `window` for server rendering. A dependency that duplicates a native primitive needs a reason,
+or you remove it. The project rules win over a guide (Lucide icons, cookies, accessibility).
+⚠️ Fallback: if the skill is unavailable, use the native primitives with established support and
+their fallback, and say so.
+
 ## 💳 Payments — skill `payments` mandatory
 
 As soon as a screen starts a payment, manages a subscription, or shows a paywall: **call the Skill tool with `payments`**. Angular: only the provider public key is in the bundle; the card is typed in Stripe Elements/Checkout, never in a custom field; the client never sends the amount; the button is disabled during submission; the return page shows "payment being verified" and confirms only after the server confirms; the anti-bot token is sent with the request; an unpaid subscription shows a banner with a link to update the payment method, and `upgrade_required` is handled as a state, not as an error (a route guard is not enough). Displayed rights stay backed by a server check.
