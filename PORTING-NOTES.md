@@ -236,3 +236,18 @@ stays the same as in the source, so that `pr-gate.sh` is identical in both repos
   Antigravity does not run the hook, the rule stays a written rule (see `AGENTS.md`). The agent must
   still run `bash .agents/scripts/pr-gate.sh` first.
 - `pr-gate.sh` itself works without any hook: run it by hand before each push.
+
+## 2026-12-02 — `modern-web-guidance` skill and `team-dev --modern-web` mode
+
+- **`modern-web-guidance`** (`.agents/skills/modern-web-guidance/SKILL.md`) — ported in full. The skill
+  calls an external npm CLI through `npx`, pinned to one version, with telemetry off
+  (`DISABLE_TELEMETRY=1`). The CLI is a plain Node program: it has no Antigravity-specific dependency.
+- **Unconfirmed**: the consent step uses `AskUserQuestion` and the registry `.agents/mcp-choices.json`,
+  like the other components. No Antigravity-specific equivalent of that question tool was confirmed at
+  port time (same open question as the rest of this port). If the question tool is missing, the agent
+  must ask the user in plain text and must not run the CLI before the user agrees.
+- **Unconfirmed**: the wiring in `team-dev` (Phase 0d, mode `--modern-web`) depends on the same
+  orchestration mechanisms as the rest of `team-dev`.
+- The `Working branch` paragraph of `team-dev` and the `--ship` lines now follow ADR 0079 (GitHub
+  carries only `develop` and `main`). The text of `--ship` still names `CLAUDE.md` in its fallback line:
+  this is a leftover of the earlier port and was not changed here.
