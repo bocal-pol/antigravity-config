@@ -72,6 +72,8 @@ through the backend; rights checks always re-verified server-side. For any scree
 payment: invoke `security-agent` in watch mode (`security-agent.md` Phase 0b, reduced scope)
 before continuing.
 
+**Payment**: each payment or subscription screen calls the Skill tool with `payments` (in-app purchases: validate the receipt on the server only). Rule: ADR 0078.
+
 ⚠️ Fallback: if the skill is unavailable, document the conventions and generate manually.
 
 ### 3b — Update (--update)
