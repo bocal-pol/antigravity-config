@@ -137,7 +137,9 @@ settings for anyone who does have write access.
 
 One branch = one objective. Prefixes: `feature/*`, `bugfix/*`, `hotfix/*`.
 
-Merging happens **via Pull Request to `develop`**, never locally.
+Your Pull Request targets `develop`. The maintainer does not use this fork flow: the maintainer
+integrates work locally in `develop`, runs the local checks, pushes `develop`, and opens one
+`develop` → `main` PR for each batch (ADR 0079). GitHub carries only `develop` and `main`.
 
 ### Commit messages — strict Conventional Commits
 
