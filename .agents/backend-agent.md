@@ -125,6 +125,8 @@ not declare the step done until the verdict is `CLOSED`: on `OPEN`, fix then re-
 scope before continuing. This step is mandatory for any file touching auth, payment, a webhook, or
 a public route; optional for a purely cosmetic change (rename, typo) with no security impact.
 
+**Payment**: if the deliverable collects money (Stripe or other — ask for the provider, never assume it), call the Skill tool with `payments` in addition to the leaf skill. Check its "Definition of done" (server confirmation, idempotency, subscriptions ↔ rights, anti-fraud, card testing) before you declare the step done. Rule: ADR 0078.
+
 ⚠️ Fallback: if the skill is unavailable, document the conventions and generate manually.
 
 ### 3b — Update (--update)
