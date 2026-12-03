@@ -462,6 +462,9 @@ on `develop`.**
   push: each push of `develop` and each PR starts the CI again. No PR for each work item.
 - **Bump a submodule pointer one time**, at the end of the batch, not after each integration of the
   submodule.
+  If `.gitmodules` exists: bump only the gitlinks that really changed, and set up the CI with the
+  [`submodule-ci`](.agents/skills/submodule-ci/SKILL.md) skill (single source). Without `.gitmodules`,
+  nothing specific.
 - **If the CI does not start**, read the job annotation (`gh api repos/<repo>/check-runs/<id>/annotations`)
   before you conclude.
 - **If the quota or billing is used up** (not a content problem), stop. Do not start another GitHub
@@ -592,7 +595,9 @@ When creating any new app (frontend, microservice, module):
 
 1. copy the closest sibling service's test harness (same versions, same config),
 2. write at least one smoke test,
-3. add the app to existing CI workflows (test + lint).
+3. add the app to existing CI workflows (test + lint). If `.gitmodules` exists and the app is a submodule,
+   the test workflow goes in the module repository, not at the root
+   ([`submodule-ci`](.agents/skills/submodule-ci/SKILL.md)).
 
 An app without a test harness should not be delivered as "done."
 
