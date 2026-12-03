@@ -54,6 +54,8 @@ ls package.json 2>/dev/null
 
 If no Git repo: offer `git init` + creating the `main` and `develop` branches.
 
+If `.gitmodules` exists and is not empty: list the modified gitlinks before any pointer bump (`submodule-ci` skill). Otherwise, nothing specific to do.
+
 ### Step 2 — Ask for scope via AskUserQuestion
 
 ```
