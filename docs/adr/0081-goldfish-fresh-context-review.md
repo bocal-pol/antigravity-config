@@ -20,7 +20,7 @@ conversation).
 2. **Isolation is mandatory.** If the host has no subagent tool, the skill stops. A review in the
    same context is not a Goldfish review.
 3. **Personas are resources of `goldfish-review`, not agents.** An agent file is an orchestrator
-   with six fields. Nine leaf reviewers would have raised the agent count from 60 to 69 and
+   with six fields. The ten personas (eight reviewers, plus `synthesizer` and `bootstrap_orchestrator`) would have raised the agent count from 60 to 70 and
    blurred the three-level hierarchy.
 4. **One level of subagents.** The orchestrator launches the reviewers directly. The upstream
    "synthesizer" launched subagents itself. It is now a consolidation guide.
@@ -37,7 +37,7 @@ conversation).
 
 - **Add these principles to `gauntlet-council`.** It judges code and decisions, not a document.
   Isolation and step order would change its nature.
-- **Nine `agents/*-agent.md` files.** See decision 3.
+- **Ten `agents/*-agent.md` files.** See decision 3.
 - **Port the multi-harness adapters of the upstream project** (Cursor, Windsurf, opencode, and others).
   Nobody uses them here.
 

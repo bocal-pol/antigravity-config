@@ -611,7 +611,7 @@ Write-Host '--- Phase 4d: modern-web-guidance (Google Chrome CLI, through npx) -
 # telemetry off (DISABLE_TELEMETRY=1). The only prerequisite is Node 22 or later.
 $mwgNodeVersion = (& node -v 2>$null)
 if ($mwgNodeVersion -match '^v(\d+)\.' -and [int]$Matches[1] -ge 22) {
-    Write-Step OK "Node $mwgNodeVersion: modern-web-guidance is usable (downloaded on demand, after your agreement)."
+    Write-Step OK "Node ${mwgNodeVersion}: modern-web-guidance is usable (downloaded on demand, after your agreement)."
     Add-Result 'modern-web-guidance' 'OK' "Node $mwgNodeVersion"
 } else {
     Write-Step WARN "modern-web-guidance needs Node 22 or later (detected: $mwgNodeVersion). The skill falls back to native primitives."
