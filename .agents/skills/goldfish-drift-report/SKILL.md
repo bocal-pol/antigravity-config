@@ -49,5 +49,5 @@ A folder of documents (design docs or READMEs). If it is missing, ask for it in 
   gap.
 - Logic that no document or README references is also a reportable gap.
 - Check the coverage twice before you conclude "No drift detected".
-- Re-verify each Critical or High finding (for example a security control that the document
+- Re-verify each serious drift (for example a security control that the document
   declares and the code lacks) with a direct command before you report it as confirmed.

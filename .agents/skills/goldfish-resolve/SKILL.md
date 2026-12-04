@@ -42,7 +42,7 @@ Rules:
 - Never contest a comprehension gap. If a new reader cannot follow, the document lacks context.
 - Never change a severity. If a Blocker looks like a nit: CONTEST with the reason.
 - You wrote the document. The wish to contest is not proof that the reviewer is wrong.
-- Re-verify each Critical or High finding with a direct command (read the cited file) before you
+- Re-verify each Blocker or Major finding (the "Critical or High" level of the repo rules) with a direct command (read the cited file) before you
   classify it.
 
 ## Step 3 — Report

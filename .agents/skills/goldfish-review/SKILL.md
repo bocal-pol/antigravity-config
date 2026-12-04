@@ -1,6 +1,6 @@
 ---
 name: goldfish-review
-description: "Review of a design document (spec, design doc, implementation plan, README) by fresh-context Goldfish reviewers, in 5 ordered steps: zoom-out, comprehension test (paraphrase first), critique, intermediate zoom-out, implementation readiness. Reports are written to files, findings are triaged with goldfish-resolve. Explicit invocation only — never automatic, expensive in subagents. Triggers on /goldfish-review, \"review this design doc cold\", \"goldfish review\", \"run this spec through the goldfish\". To judge code or a non-document deliverable, use gauntlet-council."
+description: "Review of a design document (spec, design doc, implementation plan, README) by Goldfish reviewers without conversation history, in 5 ordered steps: zoom-out, comprehension test (paraphrase first), critique, intermediate zoom-out, implementation readiness. Reports are written to files, findings are triaged with goldfish-resolve. Explicit invocation only — never automatic, expensive in subagents. Triggers on /goldfish-review, \"review this design doc cold\", \"goldfish review\", \"run this spec through the goldfish\". To judge code or a non-document deliverable, use gauntlet-council."
 model: claude-opus-5-5
 user-invocable: true
 type: orchestrator
@@ -10,7 +10,7 @@ dependencies: []
 conflicts: []
 ---
 
-# Goldfish Review — fresh-context review in 5 steps
+# Goldfish Review — review without conversation history in 5 steps
 
 Derived from the Elephant-Goldfish Model (Apache-2.0, see `NOTICE.md`). The Elephant (you) keeps
 the context. Each Goldfish is a subagent that reads the document **without** the conversation, to
@@ -96,7 +96,7 @@ action).
 ## Rules
 
 - A reviewer that fails twice is `not run` in the report, never "zero findings".
-- Re-verify each Critical or High finding with a direct command before you report it as confirmed.
+- Re-verify each Blocker or Major finding (the "Critical or High" level of the repo rules) with a direct command before you report it as confirmed.
 - This review replaces neither the tests nor human judgment.
 
 ## Persistence
