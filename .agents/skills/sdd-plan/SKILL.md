@@ -87,6 +87,8 @@ If a constraint isn't covered, add a visible `⚠️ NOT COVERED` in `plan.md`.
 - **Standalone**: write `spec/plan.md` via Write
 - **Orchestrated** (from architecture-agent): return the Markdown content without writing — persistence handled by the orchestrator
 
+A possible **next step**: `goldfish-review` on `plan.md` (fresh-context reviewers). Offer it to the user. Never start it on your own.
+
 ### Phase 5 — Report
 
 Display:

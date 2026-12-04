@@ -251,3 +251,20 @@ stays the same as in the source, so that `pr-gate.sh` is identical in both repos
 - The `Working branch` paragraph of `team-dev` and the `--ship` lines now follow ADR 0079 (GitHub
   carries only `develop` and `main`). The text of `--ship` still names `CLAUDE.md` in its fallback line:
   this is a leftover of the earlier port and was not changed here.
+
+## 2026-12-04 — `goldfish-*` skills (best effort, untested in Antigravity)
+
+Eight skills for fresh-context review of documents (`goldfish-bootstrap`, `-brainstorm`, `-draft`,
+`-drift-report`, `-lite`, `-resolve`, `-review`, `-review-loop`), derived from the Elephant-Goldfish
+Model (Apache-2.0, see `.agents/skills/goldfish-review/NOTICE.md`). Personas, standards, and
+templates are copied unchanged. Paths point to `.agents/skills/goldfish-review/`.
+
+- **Goldfish isolation is best effort.** The skills need a tool that launches a subagent with a
+  fresh context (no conversation history). No such tool is confirmed in Antigravity. The skills
+  say "launch a fresh-context subagent with the host subagent tool" and keep the stop rule: if the
+  host has no subagent tool, the skills stop and tell the user. They never simulate the reviewers
+  in the main context.
+- The source skills name the `Agent` and `AskUserQuestion` tools of the source assistant. The port
+  uses generic wording (host subagent tool, host question tool).
+- This repository has no `.agents/SKILLS_INDEX.md` yet. The index lines of the source were not
+  ported.
