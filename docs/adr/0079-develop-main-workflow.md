@@ -23,7 +23,7 @@ four CI runs, on three repositories (`claude-config` and its two mirrors). The m
    `develop`. Merge it when the CI is green. `main` never receives a direct push.
 4. **The `pre-tool-use.sh` hook enforces this.** It refuses the push of any branch other than
    `develop`, the push of `develop` from another branch, the opening of a PR from a branch other than
-   `develop`, and the push of `main`. No environment variable opens these gates.
+   `develop`, and the push of `main`. No environment variable opens these gates, except `GIT_ALLOW_PROTECTED_PUSH=1` (history maintenance), which lifts only the refusal to push `main` and the refusal of force-push. The `pr-gate` stamp has no exemption.
 5. After the merge, `develop` catches up with `main` with a local fast-forward
    (`git merge --ff-only origin/main`).
 6. Outside contributors keep the fork → PR to `develop` workflow. They have no write access to the

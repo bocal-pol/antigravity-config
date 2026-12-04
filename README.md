@@ -149,6 +149,31 @@ web page, not in the terminal. Never copy `auth.json` from Windows to WSL. The s
 [`.agents/skills/codex-bridge/SKILL.md`](.agents/skills/codex-bridge/SKILL.md). The code that you give
 to Codex goes to OpenAI: each send needs your consent.
 
+### 5. Optional: agent-desktop (desktop application driving)
+
+The skill `desktop-ui` (explicit invocation only) drives native, Electron, and Chromium
+applications through the accessibility tree of the OS. It uses the external CLI
+[`agent-desktop`](https://github.com/vercel-labs/agent-desktop) (Apache-2.0). It is optional:
+without it, nothing changes. It complements Playwright, which covers browsers.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .install.ps1 -WithAgentDesktop
+# or by hand, pinned version:
+npm install -g --allow-scripts=agent-desktop agent-desktop@1.4.0
+```
+
+- **Pinned version 1.4.0**, never `@latest`. The npm package ships the native binary with its
+  SHA-256 checksums. The `postinstall` script checks them and links the executable (it downloads
+  from GitHub only if the binary is missing). `--allow-scripts=agent-desktop` allows it for this
+  one package.
+- **Windows**: the binary is not signed. SmartScreen, the antivirus, or Smart App Control can
+  block it. Check with `agent-desktop status` (permissions, supported surfaces).
+- **Security**: the tool can click, type, read notifications, and close applications. Snapshots
+  expose private content. The skill requires headless mode and the user's agreement for anything
+  outside it.
+- **MCP server** (`agent-desktop mcp`): **not enabled**. To enable it, the user must agree.
+- The upstream sub-skill `jev-desktop` is not used: it needs an external API key.
+
 ---
 
 ## Conventions — where they are written

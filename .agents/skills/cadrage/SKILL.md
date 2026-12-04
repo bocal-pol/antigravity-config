@@ -177,6 +177,11 @@ if they bring something:
 - **Discarded alternatives**: and why — if the rejection is worth recording
 ```
 
+**ADR lifecycle** (idea taken from the ruflo project, MIT): an ADR is not written once and forgotten.
+- *Review*: at creation, read the decision against the real code, not against the intent.
+- *Verification*: later, check each control that an ADR declares against the code (grep or test). A declared control without executable proof is a hypothesis, not a protection.
+- *Follow-up*: the ADR cites the ADRs that it depends on. A replaced ADR moves to `superseded by`. Never delete it.
+
 ### Phase 5 — Output
 
 Return:
@@ -194,6 +199,8 @@ identified one (an edge-case test, an audit command); cite the `CONTEXT.md` term
 reference rather than rephrasing it; quantify any measurable target identified in Phase 1 (perf,
 threshold, deadline). An alignment summary made only of vague intent isn't ready to be delegated,
 even if every decision branch of the interview is resolved.
+
+If the result is a design document that needs review, a possible **next step** is `goldfish-review` (fresh-context reviewers). Offer it. Never start it on your own.
 
 ## Fallback
 

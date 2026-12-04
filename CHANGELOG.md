@@ -15,6 +15,8 @@ be added or enriched without being a breaking change.
 
 ### Added
 
+- `desktop-ui` skill (opt-in `agent-desktop` CLI, `install.ps1 -WithAgentDesktop`) and `delegation-haiku` skill. Extensions: `web-search` (third-party platform pages), `unlazy` (receipt and handoff), `cadrage` (ADR lifecycle).
+- `goldfish-*` skills (8): fresh-context review of design documents (`goldfish-review` in 5 steps, `goldfish-review-loop`, `goldfish-resolve`, `goldfish-brainstorm`, `goldfish-draft`, `goldfish-lite`, `goldfish-drift-report`, `goldfish-bootstrap`), derived from the Elephant-Goldfish Model (Apache-2.0). ADR 0081. They stop if the host has no subagent tool.
 - `submodule-ci` skill: CI rules for monorepos made of git submodules (bump only changed gitlinks, module tests in the module repository, narrow `paths:` filters). Applies only when `.gitmodules` exists.
 
 ## [1.6.0] - 2026-12-02

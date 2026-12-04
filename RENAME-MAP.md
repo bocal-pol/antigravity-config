@@ -120,3 +120,20 @@ One skill added on 2026-11-25. It kept its source name (already English, already
 | submodule-ci | submodule-ci | New. Already English, kept as-is |
 | sync-claude-home | sync-claude-home | New. Already English, kept as-is |
 | instagram-* (13 skills) | instagram-* | Instagram pack. Already English, kept as-is. Scripts and data files sit in each skill folder |
+
+## Skills added after the modern-web pass — Goldfish family
+
+Eight skills added on 2026-12-04. All kept their source names (functional name kept).
+
+| Original name | New name | Notes |
+| --- | --- | --- |
+| goldfish-bootstrap | goldfish-bootstrap | Functional name kept. Templates and schema in `references/` |
+| goldfish-brainstorm | goldfish-brainstorm | Functional name kept |
+| goldfish-draft | goldfish-draft | Functional name kept. Template in `references/` |
+| goldfish-drift-report | goldfish-drift-report | Functional name kept |
+| goldfish-lite | goldfish-lite | Functional name kept |
+| goldfish-resolve | goldfish-resolve | Functional name kept |
+| goldfish-review | goldfish-review | Functional name kept. Personas, standards, `execution-rules.md`, `NOTICE.md`, and `LICENSE` sit in its folder |
+| goldfish-review-loop | goldfish-review-loop | Functional name kept |
+| desktop-ui | desktop-ui | Functional name kept |
+| delegation-haiku | delegation-haiku | Functional name kept |
