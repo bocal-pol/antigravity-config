@@ -200,7 +200,7 @@ reference rather than rephrasing it; quantify any measurable target identified i
 threshold, deadline). An alignment summary made only of vague intent isn't ready to be delegated,
 even if every decision branch of the interview is resolved.
 
-If the result is a design document that needs review, a possible **next step** is `goldfish-review` (fresh-context reviewers). Offer it. Never start it on your own.
+If the result is a design document that needs review, a possible **next step** is `goldfish-review` (reviewers without conversation history). Offer it. Never start it on your own.
 
 ## Fallback
 
