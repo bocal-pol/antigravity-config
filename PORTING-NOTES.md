@@ -268,3 +268,13 @@ templates are copied unchanged. Paths point to `.agents/skills/goldfish-review/`
   uses generic wording (host subagent tool, host question tool).
 - This repository has no `.agents/SKILLS_INDEX.md` yet. The index lines of the source were not
   ported.
+
+## 2026-12-04 — `desktop-ui`, `delegation-haiku`, and extensions (best effort, untested in Antigravity)
+
+- `desktop-ui` depends on the external CLI `agent-desktop` (opt-in, installed only with
+  `install.ps1 -WithAgentDesktop`, phase 4e; documented in `README.md`, section 5). No confirmed
+  equivalent exists in Antigravity. Without the CLI, the skill stops.
+- `delegation-haiku` uses generic wording (host subagent tool). Antigravity has no confirmed
+  model choice per subagent.
+- Extended skills: `web-search` (third-party platform pages), `unlazy` (receipt and handoff),
+  `cadrage` (ADR lifecycle).

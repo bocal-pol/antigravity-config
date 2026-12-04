@@ -135,3 +135,5 @@ Eight skills added on 2026-12-04. All kept their source names (functional name k
 | goldfish-resolve | goldfish-resolve | Functional name kept |
 | goldfish-review | goldfish-review | Functional name kept. Personas, standards, `execution-rules.md`, `NOTICE.md`, and `LICENSE` sit in its folder |
 | goldfish-review-loop | goldfish-review-loop | Functional name kept |
+| desktop-ui | desktop-ui | Functional name kept |
+| delegation-haiku | delegation-haiku | Functional name kept |
