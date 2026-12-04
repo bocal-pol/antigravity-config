@@ -2,7 +2,7 @@
 
 Structuring decisions of this ecosystem and the cross-cutting conventions applied to every project.
 
-- **79 ADRs** — 0001 to 0080 (0075 not yet ported from the source repo), one superseded (0032) and
+- **80 ADRs** — 0001 to 0081 (0075 not yet ported from the source repo), one superseded (0032) and
   two partially superseded (0048 §2 by 0062, 0020 branches and PR by 0079)
 - A file duplicated under number 0025 (a leftover from renaming the canary word, ADR 0065) was
   removed on 2026-10-30 — its history stays documented in the amendment of
@@ -133,6 +133,7 @@ Structuring decisions of this ecosystem and the cross-cutting conventions applie
 Some ADRs complement each other and read together:
 
 - **Orchestration** — 0014 (hierarchy) → 0015 (router) → 0047 (leaf isolation) → 0052 (ICT/procurement exception)
+- **Cold review** — 0081 (`goldfish-*`, context isolation) completes 0014 (hierarchy) and 0046 (one level of subagents)
 - **Session cost** — 0016 (tiering) + 0019 (compaction) + 0046 (subagents & MCP) + 0053 (the MCP fleet)
 - **Skills** — 0021 (frontmatter) + 0050 (SKILL.md body)
 - **Memory** — 0024 (system) + 0051 (`<private>`, collision-safe) + 0057 (naming)
