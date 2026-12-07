@@ -1,5 +1,6 @@
 {
   "checks": [
-    "bash .agents/scripts/test-pr-gate.sh"
+    "bash .agents/scripts/test-pr-gate.sh",
+    "node --test .agents/skills/code-cycles/scripts/test/code-cycles.test.mjs"
   ]
 }

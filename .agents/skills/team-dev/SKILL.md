@@ -38,6 +38,7 @@ Agents live in `.agents/` and are registered by the harness as `subagent_type`: 
 /team-dev --ship [--stop-at develop]    ← chained delivery: local integration, push of develop, one develop → main PR, mirrors (ship-chain skill)
 /team-dev --onboarding                  ← project startup guide
 /team-dev --project-map [target]        ← interactive HTML codebase map (Floorplan plugin)
+/team-dev --cycles [target]             ← central nodes and loops (dependency cycles, coupling, layers): archify for TS, code-cycles for PHP/C# (read-only)
 /team-dev --dev-tools [up|down|ps|logs|track|check] ← PostHog/Uptime Kuma dev-only (observability)
 /team-dev --deps                        ← dependency updates
 /team-dev --versions [target]           ← checks language/framework versions, proposes an update plan
@@ -551,6 +552,7 @@ In resume mode (Phase A-1), `done` steps are skipped and their deliverables re-r
 | B4.5 | Eco-design | `green-it` | If `green-it` selected in A0 | ⚠️ Skip |
 | B4.6 | Ethical AI | `ethical-ai` | If `ethical-ai` selected in A0 | ⚠️ Skip |
 | B5 | Development | `backend-agent` · `frontend-agent` · `mobile-agent` (depending on stack) | Always | ⚠️ Skip |
+| B5.5 | Cycle baseline | `code-cycles` | If PHP or C# is present | ⚠️ Skip + note |
 | B6 | Infrastructure | `infrastructure-agent` | Always | ⚠️ Skip |
 | B7 | Data | `data-agent` | Always | ⚠️ Skip |
 
@@ -575,6 +577,12 @@ domain in parallel, see the agent hierarchy in `AGENTS.md`).
 Invoke `octalysis-dnd`, passing it the product context from `product-agent`.
 
 After B5 (or if B5 is skipped): apply the `refacto` hook on produced files, then `/security-review` (Phase 0c).
+
+**B5.5 — Cycle baseline** (PHP or C# present): call the Skill tool with `code-cycles` on each backend
+service that was built, with `--write-baseline .claude/code-cycles-baseline.json`. Report the cycles
+that exist at the end of the build once (P2, not blocking). Only the **new** cycles block Phase C.
+Write the row `B5.5` in the state file.
+**⚠️ Fallback**: Node absent → skip, noted in the state file; C3.5 is then skipped.
 
 ---
 
@@ -617,6 +625,14 @@ WHILE (P0/P1 bugs OR GDPR P0/P1 violations OR P0/P1 security findings):
          AND at the top of the project's BACKLOG.md (SEC — priority 0 section)
        → Re-verify each P0/P1 with a direct command before dispatch
          (an agent finding that isn't re-verified stays "not confirmed")
+
+  C3.5 — No new cycle (code-cycles, if the B5.5 baseline exists)
+       → Call the Skill tool with `code-cycles`: `--baseline .claude/code-cycles-baseline.json --fail-on-new`
+       → Exit code 1 = a **new** namespace cycle or layer violation → P1 "architecture" item
+         (`file:line` of the proof), dispatched in C4 like the others
+       → Convention loops (Filament, Eloquent, Entity Framework) do not count
+       → TS frontend: `archify code-analysis check --baseline` if archify is installed (skill `archify`)
+       → ⚠️ Fallback: baseline absent or Node unavailable → step skipped, noted in the state file
 
   C4 — Dispatch corrections (graph-aware)
        → Consolidate all open P0/P1 items (bugs + GDPR + security)
@@ -758,6 +774,10 @@ Dispatch: `Agent(subagent_type: "product-agent", prompt: "DESCRIPTION: <value pr
 #### `--architecture [target]`
 
 Dispatch: `Agent(subagent_type: "architecture-agent", prompt: "TARGET: <value provided — otherwise "current project">")` — see *Dispatch convention* (Phase 2).
+
+On an existing project, architecture-agent starts from the **real map of the code** (skills `archify`
+and `code-cycles`, see its Phase 2b) before it draws the target. The measured loops and central nodes
+become constraints of the target architecture.
 
 **Expected output**: consolidated report `architecture/architecture-agent/YYYY-MM-DD_architecture-report.md` + `.drawio` files in `architecture/*/diagrams/`
 **⚠️ Fallback**: if the agent file is not found or the agent fails, invoke the `architect` skill directly then display the list of activatable dimensions: `enterprise-architect`, `cloud-architect`, `security-architect`, `data-architect`, `integration-architect`, `tech-lead`
@@ -1021,7 +1041,20 @@ RISK_MAP:
    [N] mobile-agent [out of scope — no mobile code detected]
    ```
 
-**⚠️ Fallback**: if `graphify-out/graph.json` is absent or the queries fail, define `RISK_MAP = null` and run Phase B's sequence in its standard order.
+**Measurement of loops and central nodes** (independent of graphify, read-only): in parallel with the
+queries above, or alone if `graphify-out/graph.json` is absent:
+
+- PHP or C# code → call the Skill tool with `code-cycles` on each backend service;
+- TypeScript code → call the Skill tool with `archify` (analysis mode, `code-analysis check`).
+
+Add to `RISK_MAP`: each **namespace cycle** and each **layer violation** in the P0 zone, each
+**central node** (hub) in the P1 zone, with the `file:line` proof attached. These measures give priority to
+`architecture-agent` (cycles, coupling) and to `backend-agent` / `frontend-agent` (violations) in the
+sequence. Do not report the convention loops of the framework.
+
+**⚠️ Fallback**: if `graphify-out/graph.json` is absent **and** `code-cycles` / `archify` are
+unavailable, or if everything fails, define `RISK_MAP = null` and run Phase B's sequence in its
+standard order.
 
 ##### Phase B — Chained sequential execution
 
@@ -1207,6 +1240,28 @@ Dispatch: `Agent(subagent_type: "frontend-agent", prompt: "TARGET: <value provid
 
 After the agent's execution: invoke the `refacto` skill on produced or modified files.
 **⚠️ Fallback**: if `refacto` is unavailable, display `⚠️ refacto unavailable — manual architecture review required`
+
+#### `--cycles [target]`
+
+Find the **central nodes and the loops** of existing code: dependency cycles, coupling, dependencies
+in the wrong direction between layers. **Read-only. Do not delegate to an agent**:
+
+1. Detect the languages of the target (default: current project). Exclude `vendor/`, `node_modules/`,
+   `bin/`, `obj/`, and `dist/`.
+2. **PHP or C#** → call the Skill tool with `code-cycles` (one call for each backend service).
+3. **TypeScript (React, Angular)** → call the Skill tool with `archify` in analysis mode. Mixed
+   project: import the SARIF of `code-cycles` into the archify analysis.
+4. Verify each retained cycle and each retained violation in the source, then consolidate.
+
+Proposed next step, only if the user agrees: corrections by the agent of the domain (`backend-agent` /
+`frontend-agent`), then green tests (`fix-until-green`) and a new measurement. HTML diagram of the
+modules with `archify finalize` (file `architecture.json` of `code-cycles`).
+
+**Expected output**: report `architecture/YYYY-MM-DD_cycles.md` (cycles sorted with `file:line`
+proof, layer violations, central nodes, convention loops discarded, proposed breaks, limits of the
+static analysis) + raw outputs in `<service>/.archify/`
+**⚠️ Fallback**: archify absent or refused → `code-cycles` alone for PHP/C#, graphify for TS if it is
+installed; otherwise say it in one line
 
 #### `--modern-web [path]`
 

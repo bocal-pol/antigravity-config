@@ -278,3 +278,32 @@ templates are copied unchanged. Paths point to `.agents/skills/goldfish-review/`
   model choice per subagent.
 - Extended skills: `web-search` (third-party platform pages), `unlazy` (receipt and handoff),
   `cadrage` (ADR lifecycle).
+
+## 2026-12-07 — `archify` and `code-cycles` skills, `team-dev --cycles` mode (ADR 0082)
+
+- **`code-cycles`** (`.agents/skills/code-cycles/`) — ported in full. It is a plain Node script with no
+  dependency. `scripts/`, the tests, and the fixtures are copied byte-identical from the source. The
+  script has no Antigravity-specific dependency. Run the tests with
+  `node --test .agents/skills/code-cycles/scripts/test/code-cycles.test.mjs` (18 tests). The command
+  examples in the skill use `--locale en` and the path `.agents/skills/code-cycles/scripts/`, like the
+  other skills of this repository that have scripts.
+- **`archify`** (`.agents/skills/archify/SKILL.md`) — ported in full. The skill wraps an external
+  package. `install.ps1` and `install.sh` (phase 4g) clone it at a pinned commit into
+  `~/.claude/vendor/archify` (gitignored by `/vendor/`). The package is not copied into this repository.
+  The vendor folder stays under `~/.claude`, like the install location of this repository (phase 1).
+  Archify is a plain Node program with no Antigravity-specific dependency.
+- **Unconfirmed**: the consent step uses `AskUserQuestion` and the registry
+  `.agents/mcp-choices.json` (key `cli:archify`), like the other components. No Antigravity-specific
+  equivalent of the question tool was confirmed at port time. If the question tool is missing, the
+  agent must ask the user in plain text and must not run archify before the user agrees.
+- **Unconfirmed**: the wiring in `team-dev` (mode `--cycles`, `--audit` Phase A.5, `--full` B5.5 and C3.5)
+  and in `architecture-agent` (Phase 2b) depends on the same orchestration mechanisms as the rest of
+  `team-dev`. The "call the Skill tool with `<name>`" instructions assume a skill-calling tool. If
+  Antigravity has none, the agent must read the `SKILL.md` of the named skill and follow it.
+- In `team-dev --full`, the cycle baseline step is "B5.5" (row in the phase table and paragraph). An
+  earlier draft used "B6", which collided with the Infrastructure row; the source was fixed the same way.
+- There is no `INSTALL.md`, `.agents/SKILLS_INDEX.md`, or skill catalogue in this repository. The
+  install notes of the source `INSTALL.md` (section 4g) are in `README.md`, section 6. The index and
+  catalogue lines of the source were not ported.
+- The CI of the source gained a step that runs the `code-cycles` tests. This repository has no CI
+  workflow folder, so there is no equivalent. The tests run through `.claude/pr-checks.json` instead.

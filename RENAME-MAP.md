@@ -137,3 +137,12 @@ Eight skills added on 2026-12-04. All kept their source names (functional name k
 | goldfish-review-loop | goldfish-review-loop | Functional name kept |
 | desktop-ui | desktop-ui | Functional name kept |
 | delegation-haiku | delegation-haiku | Functional name kept |
+
+## Skills added after the Goldfish pass — code map
+
+Two skills added on 2026-12-07. Both kept their source names (functional name kept). The repository has 328 skills on disk after this pass.
+
+| Original name | New name | Notes |
+| --- | --- | --- |
+| archify | archify | Functional name kept. Wrapper of the archify package, cloned at a pinned commit into `~/.claude/vendor` (not in this repository) |
+| code-cycles | code-cycles | Functional name kept. Its scripts, tests, and fixtures are in `scripts/` and are copied byte-identical from the source |
