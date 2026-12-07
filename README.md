@@ -174,6 +174,33 @@ npm install -g --allow-scripts=agent-desktop agent-desktop@1.4.0
 - **MCP server** (`agent-desktop mcp`): **not enabled**. To enable it, the user must agree.
 - The upstream sub-skill `jev-desktop` is not used: it needs an external API key.
 
+### 6. Optional: archify (central nodes, loops, and diagrams from the code)
+
+The skill `archify` (with the skill `code-cycles`) is called by `team-dev` (`--cycles`, `--audit`,
+`--full`) and by `architecture-agent`. It is optional. Without it, `code-cycles` still analyzes PHP and
+C# (Markdown report with a Mermaid diagram). Only the TypeScript analysis and the HTML rendering are
+missing. Decision: [ADR 0082](docs/adr/0082-archify-and-code-cycles.md).
+
+`install.ps1` and `install.sh` (phase 4g) make a partial clone of
+[`bocal-pol/archify`](https://github.com/bocal-pol/archify) in `~/.claude/vendor/archify` (gitignored,
+about 25 MB) at the pinned commit `fb0725dfe2e5d9d43155c09e78d1cc6f4ab2ac0f`. Then they run
+`archify doctor`. You can run the script again safely. By hand:
+
+```bash
+git clone --filter=blob:none --sparse --no-checkout https://github.com/bocal-pol/archify ~/.claude/vendor/archify
+git -C ~/.claude/vendor/archify sparse-checkout set archify
+git -C ~/.claude/vendor/archify checkout -q fb0725dfe2e5d9d43155c09e78d1cc6f4ab2ac0f
+ARCHIFY_UPDATE_CHECK_DISABLED=1 node ~/.claude/vendor/archify/archify/bin/archify.mjs doctor
+```
+
+- **Prerequisites**: Git and Node.js **18 or later**. No `npm install`: the dependencies are bundled.
+- **Network**: by default, archify queries an update manifest on archify.si. **The skills always set
+  `ARCHIFY_UPDATE_CHECK_DISABLED=1` and `ARCHIFY_UPDATE_NOTICE_DISABLED=1`.** The analysis and the
+  rendering are local. The browser check uses Chrome or Chromium on the local loopback. Each project
+  asks for your agreement before the first call (key `cli:archify` in `.agents/mcp-choices.json`).
+- **Version bump**: read the diff of the fork, review the network surface, then change the commit in
+  `.agents/skills/archify/SKILL.md`, in the two install scripts, and in ADR 0082.
+
 ---
 
 ## Conventions — where they are written
