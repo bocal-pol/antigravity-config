@@ -296,13 +296,12 @@ templates are copied unchanged. Paths point to `.agents/skills/goldfish-review/`
   `.agents/mcp-choices.json` (key `cli:archify`), like the other components. No Antigravity-specific
   equivalent of the question tool was confirmed at port time. If the question tool is missing, the
   agent must ask the user in plain text and must not run archify before the user agrees.
-- **Unconfirmed**: the wiring in `team-dev` (mode `--cycles`, `--audit` Phase A.5, `--full` B6 and C3.5)
+- **Unconfirmed**: the wiring in `team-dev` (mode `--cycles`, `--audit` Phase A.5, `--full` B5.5 and C3.5)
   and in `architecture-agent` (Phase 2b) depends on the same orchestration mechanisms as the rest of
   `team-dev`. The "call the Skill tool with `<name>`" instructions assume a skill-calling tool. If
   Antigravity has none, the agent must read the `SKILL.md` of the named skill and follow it.
-- **Source doubt, ported as is**: in `team-dev --full`, the new step "B6 — Cycle baseline" has the same
-  label as the existing row B6 (Infrastructure) of the phase table. The source has the same collision.
-  The new step is written as a paragraph, not as a table row.
+- In `team-dev --full`, the cycle baseline step is "B5.5" (row in the phase table and paragraph). An
+  earlier draft used "B6", which collided with the Infrastructure row; the source was fixed the same way.
 - There is no `INSTALL.md`, `.agents/SKILLS_INDEX.md`, or skill catalogue in this repository. The
   install notes of the source `INSTALL.md` (section 4g) are in `README.md`, section 6. The index and
   catalogue lines of the source were not ported.
