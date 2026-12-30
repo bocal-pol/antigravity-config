@@ -714,7 +714,10 @@ Two invocation mechanisms depending on the step's nature — don't confuse them:
 | D4 | Memory | `memory-rituel` | Always — call the Skill tool with `memory-rituel` | ⚠️ Skip |
 | D5 | Pedagogical closure | `explain-diff` | Always — call the Skill tool with `explain-diff`, passing it the mode used, agents launched, and decisions made during the run | ⚠️ Skip |
 | D6 | Environment retrospective (consolidation — continuous capture already active in phases B/C) | `retro` | Always — call the Skill tool with `retro` | ⚠️ Skip |
+| D6.5 | Anti-copy obfuscation (client artifact, proprietary project) | `bla` | If the app ships a proprietary client artifact (Electron, native binary, APK, WASM) — Call the Skill tool with `bla` | ⚠️ Skip |
 | D7 | Chained delivery | `ship-chain` | Always in `--full` when code is committed — Call the Skill tool with `ship-chain` (merge to `main` on explicit request only) | ⚠️ Skip + commands by hand |
+
+**D6.5**: silent skip for a pure backend, an API with no distributed artifact, or an open-source project — `bla` says so itself and steps back if called outside its scope.
 
 **D0 and the rest of loop C**: if `threat-intelligence` (D0) finds an active CVE
 (affected version overlapping the installed stack), it's logged in `BACKLOG.md` (SEC section) as an
@@ -879,6 +882,13 @@ Dispatch: `Agent(subagent_type: "sprint-agent", prompt: "Objective: <value provi
 
 **Expected output**: estimated backlog + deliverable tracking
 **⚠️ Fallback**: invoke `estimator` directly then note the missing skills
+
+#### `--bla`
+
+Call the Skill tool with `bla` directly (standalone, outside `--full`), to harden an already-produced build artifact.
+
+**Expected output**: dry-run report, then hardened, then promoted if accepted, then the test result after promotion
+**⚠️ Fallback**: say that `npx`/Node is required and offer to continue without hardening
 
 #### `--ship [--stop-at develop|main]`
 
