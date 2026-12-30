@@ -307,3 +307,7 @@ templates are copied unchanged. Paths point to `.agents/skills/goldfish-review/`
   catalogue lines of the source were not ported.
 - The CI of the source gained a step that runs the `code-cycles` tests. This repository has no CI
   workflow folder, so there is no equivalent. The tests run through `.claude/pr-checks.json` instead.
+
+## `icon-design` evaluation harness
+
+The evaluation grader (`evals/grade.mjs`) treats a path under `.agents/skills/` as a host-installed skill. The skill lives there in this repository. So one test of the original suite, the absolute-path case of `test_router_requires_the_reference_and_skips_unrelated_references`, is removed. Run the evaluations from a checkout where the skill is at `skills/icon-design/` to cover that case.

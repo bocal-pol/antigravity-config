@@ -2,7 +2,7 @@
 
 Structuring decisions of this ecosystem and the cross-cutting conventions applied to every project.
 
-- **82 ADRs** — 0001 to 0083 (0075 not yet ported from the source repo), one superseded (0032) and
+- **84 ADRs** — 0001 to 0085 (0075 not yet ported from the source repo), one superseded (0032) and
   three partially superseded (0048 §2 by 0062, 0020 branches and PR by 0079, 0070 by 0083)
 - A file duplicated under number 0025 (a leftover from renaming the canary word, ADR 0065) was
   removed on 2026-10-30 — its history stays documented in the amendment of
@@ -83,6 +83,8 @@ Structuring decisions of this ecosystem and the cross-cutting conventions applie
 | [0080](0080-modern-web-guidance.md) | Up-to-date web guides: `modern-web-guidance` as a wrapper skill, pinned CLI, telemetry off, consent | accepted | modern-web-guidance, frontend-agent, team-dev |
 | [0082](0082-archify-and-code-cycles.md) | Nodes and loops of the code: `archify` as a wrapper of a pinned clone outside the repository, in-house `code-cycles` for PHP and C# | accepted | archify, code-cycles, team-dev, architecture-agent |
 | [0083](0083-baseline-for-projects-with-user-accounts.md) | Mandatory baseline for projects with user accounts: privacy policy, data deletion, cancellation, breach plan, accessibility, hashing (partially supersedes 0070) | accepted | All projects with accounts |
+| [0084](0084-own-icon-family.md) | Own icon family drawn with `icon-design`, Lucide as fallback, migration plan for animated icons (partially supersedes 0007) | accepted | All projects |
+| [0085](0085-mandatory-authentication.md) | Mandatory authentication requirements: confirmed email, leaked-password check, 12 characters with composition, CAPTCHA, automatic sign-out, restricted API keys, fraud detection (completes 0083 and 0078) | accepted | Projects with accounts |
 
 ## Orchestration — agents and skills
 

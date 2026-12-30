@@ -339,6 +339,8 @@ Call the `design-system` skill with:
 
 **⚠️ Fallback**: if Claude Design is unavailable → the previews stay local, publishing to be rerun later via `/design-sync`.
 
+**Icons**: after the tokens, call the Skill tool with `icon-design` to list the Concepts needed (navigation, actions, statuses, empty states, footer) and to draw or extend the project icon family (Registry, Calibration specimen, audit). The project's own family is the reference. Lucide is only a fallback marked "to draw". **⚠️ Fallback**: if unavailable → `⚠️ icon-design unavailable — Lucide icons as fallback, marked "to draw"`.
+
 #### 4e — Service Designer (if "Service design" checked or multi-channel)
 
 Call the `service-designer` skill with:
