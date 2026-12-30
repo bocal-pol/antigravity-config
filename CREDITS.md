@@ -51,6 +51,7 @@ projects, isolated experiments).
 | [emilkowalski/skills](https://github.com/bocal-pol/skills-emilkowalski) | `ui-motion`, `fix-layout-shift` | Motion decision sequence, review rules, choreography, gestures and layout shift hunt (MIT, © 2026 Emil Kowalski). Recipes and catalogs in a local clone outside the repository |
 | [storytold/craft-anything](https://github.com/storytold/craft-anything) | `evidence-trail` | Evidence-based investigation method and durable working memory (MIT OR Apache-2.0). Only the method is used. The engine and the MCP server are not included |
 | [qybaihe/bla](https://github.com/qybaihe/bla) | `bla` | Anti-reverse-engineering hardening CLI `bla-agents` (MIT). Called through `npx`, pinned version; no vendored clone, the npm package is downloaded on call |
+| [kaankiziltug/logo-design-skill](https://github.com/bocal-pol/logo-design-skill) (MIT license; fork `bocal-pol/logo-design-skill`, pinned commit `9e92d677c1c4b971c13f492d62d81a3de7d27442`) | `logo-design` | 7-phase logo design process (discovery, concepts, SVG construction, testing, full kit), principles and red flags taken over and kept in English; Python scripts run from the clone (`~/.claude/vendor/logo-design-skill`, outside the repository); library of 1400+ real brand logos: study only, never reused (the clone's `TRADEMARKS.md`) |
 
 ## Note on `public-apis`
 
