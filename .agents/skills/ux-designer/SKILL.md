@@ -17,6 +17,8 @@ Produces visual and interaction specs from UX findings all the way to developmen
 > **Boundary with `ux-researcher`**: `ux-researcher` documents what *is* (behaviors, frictions). `ux-designer` designs what *should be* (solutions, components, flows).
 > **Boundary with `service-designer`**: `ux-designer` designs interfaces (screens, components). `service-designer` designs the entire service (backstage, multi-channel orchestration).
 > **Boundary with `frontend-agent`**: `ux-designer` produces specs (no code). `frontend-agent` (`/team-dev --frontend`) generates Angular or React code from these specs.
+> **Project `shared/` folder**: Before designing a component, check the project's shared design folder (`shared/`, declared in `DESIGN.md`) and reference what already exists there instead of specifying a new one. Full rule in `design-system`.
+> **Boundary with `frontend-agent`**: `ux-designer` produces specs (no code). `frontend-agent` (`/team-dev --frontend`) generates Angular or React code from these specs.
 
 > **Wireframe convention**: Never ASCII art. Canonical format: named sections + Mermaid (flows/sitemap) + structured tables (states/components/specs).
 

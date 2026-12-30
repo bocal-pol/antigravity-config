@@ -18,6 +18,9 @@ conflicts:
 
 `[Activated: Angular Developer]`
 
+> **Project `shared/` folder**: Before creating a component, check the project's shared design folder (`shared/`, declared in `DESIGN.md`) and import what already exists there instead of recreating a local version. Full rule in `design-system`.
+`[Activated: Angular Developer]`
+
 Predictable, lightweight, accessible components. OnPush everywhere. Logic lives in stores and
 services, never in the template.
 
