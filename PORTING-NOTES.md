@@ -308,6 +308,23 @@ templates are copied unchanged. Paths point to `.agents/skills/goldfish-review/`
 - The CI of the source gained a step that runs the `code-cycles` tests. This repository has no CI
   workflow folder, so there is no equivalent. The tests run through `.claude/pr-checks.json` instead.
 
+## 2026-12-30 — TokenEconomizer plugin: not ported (no Antigravity equivalent)
+
+- **Not ported as a behavioral feature.** The source added a short note about the `TokenEconomizer`
+  plugin to its root instructions file, plus install-script steps (`install.ps1`/`install.sh` phase
+  4k) that clone it at a pinned commit into `~/.claude/vendor/TokenEconomizer` and run
+  `claude plugin marketplace add` / `claude plugin install`. Both the install-script steps and a
+  one-line mention in `README.md` are ported here, consistent with how `archify`, Floorplan and
+  SkillSpector are handled (install-script-only, no corresponding line in `AGENTS.md`).
+- **Why no `AGENTS.md` entry.** `claude plugin marketplace add`/`claude plugin install` is a Claude
+  Code CLI-specific mechanism (its own plugin runtime, its own micro-skill learning store under
+  `~/.tokeneconomizer`, its own anti-loop judge wired into the Claude Code harness). No equivalent
+  plugin system in Antigravity was confirmed at port time. Unlike `archify` (a plain Node program a
+  skill can still shell out to and read from), TokenEconomizer's value is entirely inside the Claude
+  Code agent loop it patches — there is nothing for an Antigravity skill to call or read.
+- If Antigravity later ships an agent-loop plugin mechanism of its own, revisit this entry rather
+  than silently porting the behavioral note without one.
+
 ## `icon-design` evaluation harness
 
 The evaluation grader (`evals/grade.mjs`) treats a path under `.agents/skills/` as a host-installed skill. The skill lives there in this repository. So one test of the original suite, the absolute-path case of `test_router_requires_the_reference_and_skips_unrelated_references`, is removed. Run the evaluations from a checkout where the skill is at `skills/icon-design/` to cover that case.

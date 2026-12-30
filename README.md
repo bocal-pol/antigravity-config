@@ -201,6 +201,25 @@ ARCHIFY_UPDATE_CHECK_DISABLED=1 node ~/.claude/vendor/archify/archify/bin/archif
 - **Version bump**: read the diff of the fork, review the network surface, then change the commit in
   `.agents/skills/archify/SKILL.md`, in the two install scripts, and in ADR 0082.
 
+### 7. Optional: TokenEconomizer (Claude Code plugin, not an Antigravity feature)
+
+`install.ps1` and `install.sh` (phase 4k) clone
+[`bocal-pol/TokenEconomizer`](https://github.com/bocal-pol/TokenEconomizer) (MIT) at a pinned commit
+into `~/.claude/vendor/TokenEconomizer` (gitignored), then try `claude plugin marketplace add` /
+`claude plugin install`. This is a **Claude Code CLI plugin**: it has no Antigravity equivalent and
+no effect inside this IDE, so there is no corresponding behavior note in `AGENTS.md` — see
+[`PORTING-NOTES.md`](PORTING-NOTES.md), 2026-12-30 entry. The script steps are kept only for a
+machine where both tools are installed side by side.
+
+```bash
+git clone https://github.com/bocal-pol/TokenEconomizer ~/.claude/vendor/TokenEconomizer
+git -C ~/.claude/vendor/TokenEconomizer -c advice.detachedHead=false checkout -q 7cdeb264383e9600445b1d86a6d5a4304a540ead
+claude plugin marketplace add ~/.claude/vendor/TokenEconomizer
+claude plugin install tokeneconomizer@tokeneconomizer
+```
+
+**Version bump**: change the commit above, in `install.ps1` and `install.sh` (phase 4k).
+
 ---
 
 ## Conventions — where they are written
