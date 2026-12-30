@@ -18,6 +18,7 @@ projects, isolated experiments).
 | Source | Skill(s) in this repository | Nature of the link |
 | --- | --- | --- |
 | [Leonxlnx/unlazy](https://github.com/Leonxlnx/unlazy) | `unlazy` | Acceptance-gates discipline, adapted to this ecosystem's multi-agent context |
+| [Jaksenc/icon-design](https://github.com/bocal-pol/icon-design) (MIT license, © 2026 Jaksen; fork `bocal-pol/icon-design`) | `icon-design` | Method for drawing icon families (references, evaluations, check tool). The tool and the evaluations are ported from Python to Node. The license text is kept in the skill folder |
 | [Leonxlnx/taste-skill](https://github.com/bocal-pol/taste-skill) | `taste` | Generic anti-slop principle, reused and extended |
 | [DietrichGebert/ponytail](https://github.com/bocal-pol/ponytail) | `ponytail` | Minimal-code discipline, decision ladder |
 | [gabrielle-pch/reslop](https://github.com/bocal-pol/reslop) (MIT licence) | `slop-score` | Scoring table of 17 AI-slop patterns and the list of slop flavors, kept for detection. The upstream skill that *makes* slop is not included |
@@ -43,6 +44,13 @@ projects, isolated experiments).
 | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/bocal-pol/ui-ux-pro-max-skill) | `ux-designer`, `design-system` | Multi-platform UI/UX design intelligence |
 | [mattpocock/skills](https://github.com/bocal-pol/skills-pocock) | General `SKILL.md` structuring conventions | Style reference for writing skills |
 | [nutlope/hallmark](https://github.com/bocal-pol/hallmark) | Floor rules added to `impeccable` | Non-waivable anti-AI-slop gates (targeted transitions, overflow-x clip, eyebrow/tracked-caps ban, capped container) |
+| [mankidev/antialgorithm](https://github.com/bocal-pol/antialgorithm) | `antialgorithm` | Stops the average first choice on open creative decisions (MIT, mankidev). Scripts ported to Node |
+| [scrolltide/ai-studio-skill](https://github.com/bocal-pol/ai-studio-skill) | `scroll-pages` | Scroll page method, house defaults, eight patterns and capture script (MIT parts only). The proprietary build library is not included |
+| [Fahni/shorts-studio-skills](https://github.com/bocal-pol/shorts-studio-skills) | `short-video-studio` | Short vertical video method and `cartoon-3d-short` formulas (MIT, Fahni; after Mr omi). Engine cloned at a pinned commit outside the repository |
+| [dickwu/apple-design-skill](https://github.com/bocal-pol/apple-design-skill) | `apple-design` | Review method with lenses, modes, reference values (MIT, © 2026 Peilin Wu). The Apple page text is excluded (non-free license): local clone outside the repository |
+| [emilkowalski/skills](https://github.com/bocal-pol/skills-emilkowalski) | `ui-motion`, `fix-layout-shift` | Motion decision sequence, review rules, choreography, gestures and layout shift hunt (MIT, © 2026 Emil Kowalski). Recipes and catalogs in a local clone outside the repository |
+| [storytold/craft-anything](https://github.com/storytold/craft-anything) | `evidence-trail` | Evidence-based investigation method and durable working memory (MIT OR Apache-2.0). Only the method is used. The engine and the MCP server are not included |
+| [qybaihe/bla](https://github.com/qybaihe/bla) | `bla` | Anti-reverse-engineering hardening CLI `bla-agents` (MIT). Called through `npx`, pinned version; no vendored clone, the npm package is downloaded on call |
 
 ## Note on `public-apis`
 

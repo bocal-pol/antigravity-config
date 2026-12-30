@@ -18,6 +18,9 @@ conflicts:
 
 `[Activated: Angular Developer]`
 
+> **Project `shared/` folder**: Before creating a component, check the project's shared design folder (`shared/`, declared in `DESIGN.md`) and import what already exists there instead of recreating a local version. Full rule in `design-system`.
+`[Activated: Angular Developer]`
+
 Predictable, lightweight, accessible components. OnPush everywhere. Logic lives in stores and
 services, never in the template.
 
@@ -63,6 +66,20 @@ their fallback, and say so.
 
 As soon as a screen starts a payment, manages a subscription, or shows a paywall: **call the Skill tool with `payments`**. Angular: only the provider public key is in the bundle; the card is typed in Stripe Elements/Checkout, never in a custom field; the client never sends the amount; the button is disabled during submission; the return page shows "payment being verified" and confirms only after the server confirms; the anti-bot token is sent with the request; an unpaid subscription shows a banner with a link to update the payment method, and `upgrade_required` is handled as a state, not as an error (a route guard is not enough). Displayed rights stay backed by a server check.
 ⚠️ Fallback: If `payments` is unavailable, apply the five safeguards of ADR 0078 by hand.
+
+## Mandatory authentication — sign-in
+
+Rule: section "Mandatory authentication — projects with user accounts" of `AGENTS.md` ([ADR 0085](../../../docs/adr/0085-mandatory-authentication.md)): confirmed email, leaked-password check, 12 characters with composition, CAPTCHA at sign-up, automatic sign-out, API keys restricted to the domain, fraud detection. Each item has an automated test.
+
+## Mandatory baseline — user accounts
+
+Rule: section "Mandatory baseline — projects with user accounts" of `AGENTS.md` ([ADR 0083](../../../docs/adr/0083-baseline-for-projects-with-user-accounts.md)).
+
+- **Privacy policy**: link in the footer and on the signup screen.
+- **"My data"**: delete the account and export; explicit confirmation with the real names of the affected items (ADR 0012).
+- **"Subscription"**: cancel online, in as many clicks as signup (if payments exist).
+- **Accessibility**: `accessibility-lead` WCAG 2.1 AA audit on these screens before "done".
+- **Passwords**: `type="password"` field with the right `autocomplete`; never stored or logged on the client.
 
 ## Optional input (when invoked from the frontend agent)
 
