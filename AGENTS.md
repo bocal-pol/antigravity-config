@@ -680,6 +680,10 @@ Before any design or UI generation work, classify the surface according to one o
 The mode influences density, animation, palette and typography decisions. A single project can
 cover several modes (e.g. a Persuade landing + an Operate app).
 
+### Page footer
+
+The footer is designed like the rest of the site: archetype derived from the surface mode, content taken from the real sitemap, project tokens and voice, integrated legal strip, careful rendering at 390 px. A copyright alone on a grey strip is not a finished footer. Single source: skill [`footer-design`](skills/footer-design/SKILL.md), called by `ux-designer`, `taste`, `design-agent`, `frontend-agent` and `team-dev`.
+
 ## Icons — global convention for all projects
 
 Use the **Lucide** library (ISC license) for all icons, frontend and backend alike: `lucide-react`,

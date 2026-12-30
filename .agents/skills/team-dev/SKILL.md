@@ -252,6 +252,8 @@ Skip, and say so in one line in the plan: rename or an obvious isolated fix, a m
 
 **Modern web** (`modern-web-guidance`): before you launch the agent of a mode that writes HTML, CSS, or client-side JS (`--frontend`, `--design`, `--auto`, and `--full` when the target has a web interface), the agent calls the Skill tool with `modern-web-guidance`. It reads the up-to-date guide of each platform capability it touches (modal, popover, form, dark mode, transitions, performance). Skip for a backend, a script, infra, or tooling, and for a fix that touches no platform capability. The skill asks for consent before its first call (external CLI through `npx`, telemetry off, pinned version). Respect a refusal and use the fallback. **⚠️ Fallback**: if unavailable, use the native primitives with established support and their fallback, and say so in one line.
 
+**Page footer** (`footer-design`): in every mode that calls the design skills or builds an interface (`--frontend`, `--design`, `--auto`, and `--full` at step B3), the agent calls the Skill tool with `footer-design` as soon as the project has a footer to design or to build. `design-agent` does it in Phase 4h-4, `frontend-agent` before it codes a layout. **⚠️ Fallback**: if unavailable → note `⚠️ footer-design unavailable` and continue with a footer built from the project tokens.
+
 **Working branch** (`git-workflow`, ADR 0079): before any code, read `git branch --show-current`. If the branch is `main` or `master`: run `git checkout develop && git pull origin develop` **before** launching the stack agent. An isolated work item can live on a **local** branch `feature/<slug>` (optional, never pushed: GitHub carries only `develop` and `main`). Make no commit on `main`. Work is integrated locally into `develop`, which is pushed after a green `pr-gate.sh`. Call the Skill tool with `git-workflow` if the git hooks of the project are missing.
 
 **Completion gates** (`unlazy`): before launching the stack agent, call the Skill tool with `unlazy` to write `.claude/tmp/GATES-<mode>-<slug>.md` (one observable criterion per deliverable, with `CHECK:` and `EXPECT:`). The mode is only declared complete once every gate carries an explicit `EVIDENCE:` or `ABANDON:`; the final report reflects the gates' state. Skip if the request is a trivial one-line fix.
@@ -1353,7 +1355,7 @@ Dispatch: `Agent(subagent_type: "data-agent", prompt: "SCOPE: <value provided �
 Dispatch: `Agent(subagent_type: "design-agent", prompt: "DESCRIPTION: <value provided — otherwise "current project">")` — see *Dispatch convention* (Phase 2).
 
 **Expected output**: consolidated report `design/design-agent/YYYY-MM-DD_design-report.md` + per-dimension artifacts in `design/`
-**⚠️ Fallback**: if the agent file is not found or the agent fails, invoke the skill matching the highest-priority dimension directly and display the available list: `ux-researcher`, `ux-designer`, `ux-writer`, `design-system`, `service-designer`
+**⚠️ Fallback**: if the agent file is not found or the agent fails, invoke the skill matching the highest-priority dimension directly and display the available list: `ux-researcher`, `ux-designer`, `ux-writer`, `design-system`, `service-designer`, `footer-design`
 
 #### `--illustrate [description]`
 
