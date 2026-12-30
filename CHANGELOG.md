@@ -15,6 +15,12 @@ be added or enriched without being a breaking change.
 
 ### Added
 
+- **ADR 0086 "Direct manipulation" + cross-project rule.** Three new patterns required where
+  applicable: autosave by default for non-critical data (no "Save" button, SaveMe criticality
+  decides), mandatory skeleton (never a generic spinner) for any content with a known shape, and
+  spreadsheet-style inline editing in data tables. Tightens the Loading-state line of ADR 0003 and
+  `.agents/frontend-agent.md`; new "Direct manipulation" section in `PRODUCT-RULES.md` and a new row
+  in `AGENTS.md`'s product rules table.
 - **"Baseline technical SEO" cross-project rule, `seo-geo` skill extended.** Favicon, per-page title and meta description (never generic), `alt` on images that carry meaning, real canonical, 301 redirects added to `seo-geo` (sections 3.6-3.6e) and its report table. New AGENTS.md section with an eight-point definition of "done", unless the artifact is declared `backend`.
 - **Caveman voice merged into `i-have-adhd` (rules 11-14), active by default in every session.** Method adapted from `bocal-pol/caveman` (Apache-2.0 fork of `JuliusBrussee/caveman`): short one-idea sentences (ASD-STE100), nothing essential drops, verbatim payload, no theater. New AGENTS.md "Response style" section: the mode is no longer opt-in via `/i-have-adhd` alone, it applies by default to every session of every project. Neither the `@caveman-ai/cli` CLI nor its local proxy is installed.
 - **TokenEconomizer install-script steps (`install.ps1`/`install.sh` phase 4k), README.md §7.** Claude Code-only plugin (fork `bocal-pol/TokenEconomizer`, MIT), pinned clone in `~/.claude/vendor/TokenEconomizer`. No Antigravity equivalent confirmed at port time, so no behavior note in `AGENTS.md` — see `PORTING-NOTES.md` 2026-12-30 entry.

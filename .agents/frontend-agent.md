@@ -74,7 +74,7 @@ Never return `null`, a blank screen, or unstructured inline text.
 
 | State | When | What to display |
 | --- | --- | --- |
-| **Loading** | Request in progress | Skeleton, spinner, or progress bar — never `null` nor `<p>Loading…</p>` |
+| **Loading** | Request in progress | Skeleton if the content's shape is known (list, card, table, detail view); spinner/progress bar reserved for a one-off action with no content shape (ADR 0086) — never `null` nor `<p>Loading…</p>` |
 | **Error** | Request failed | Message structured in 3 parts: **what failed** + **why** (likely cause, not the technical message) + **what to do** (retry, contact support, fix the input…); never a raw `error.message` |
 | **Empty** | Request succeeded, no data | Contextual message depending on the cause: no data, overly restrictive filters, search with no results |
 | **Success** | Data available | Nominal rendering, ideally with an entry transition |

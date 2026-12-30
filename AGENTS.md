@@ -1052,6 +1052,7 @@ a screen, a form, a navigation, or a user action.
 | **Hick's law** | A single primary action per screen, visually dominant; advanced options hidden by default; never two equal-weight buttons side by side |
 | **Legal pages & consent** | Privacy/terms/cookies/refund pages published and editable from bootstrap; any form collecting non-essential data shows explicit, non-pre-checked consent; only necessary data is collected; the consent banner and forms meet WCAG 2.1 AA |
 | **Perceived performance** | A click reacts visually in under 100ms; any long task (known progress or not) shows its progress; an important successful step is confirmed explicitly; an error message explains without ever over-disclosing technical or sensitive detail |
+| **Direct manipulation** (ADR 0086) | Autosave by default unless financial/legal criticality (stays explicit SaveMe); mandatory skeleton, never a generic spinner, for any content with a known shape; inline editing on direct click in data tables, unless complex cross-validation |
 
 These rules do **not** apply to internal tools without an interface, to APIs, or to validation MVPs
 under two weeks.

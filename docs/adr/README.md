@@ -2,7 +2,7 @@
 
 Structuring decisions of this ecosystem and the cross-cutting conventions applied to every project.
 
-- **84 ADRs** — 0001 to 0085 (0075 not yet ported from the source repo), one superseded (0032) and
+- **85 ADRs** — 0001 to 0086 (0075 not yet ported from the source repo), one superseded (0032) and
   three partially superseded (0048 §2 by 0062, 0020 branches and PR by 0079, 0070 by 0083)
 - A file duplicated under number 0025 (a leftover from renaming the canary word, ADR 0065) was
   removed on 2026-10-30 — its history stays documented in the amendment of
@@ -49,6 +49,7 @@ Structuring decisions of this ecosystem and the cross-cutting conventions applie
 | [0068](0068-hicks-law-action-hierarchy.md) | Hick's Law: on-screen action hierarchy | accepted | Any interface |
 | [0071](0071-perceived-performance-responsiveness.md) | Perceived performance: immediate responsiveness and success confirmation | accepted | Any interface |
 | [0072](0072-ai-visitor-simulation-ux-team-dev.md) | `ai-visitor-simulation`: a hybrid UX simulation, wired into `team-dev` | accepted | Projects with an interface |
+| [0086](0086-direct-manipulation-autosave-skeleton-inline-edit.md) | Direct manipulation: autosave by default, mandatory skeleton over a generic spinner, spreadsheet-style inline table editing | accepted | Projects with an interface |
 
 ## Backend, API, and infrastructure
 
