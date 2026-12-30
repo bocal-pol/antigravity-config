@@ -24,6 +24,10 @@ Accessibility is not an optional feature. It is a legal right and a quality fact
 
 If URL/component + regulatory context + focus are already provided: skip Phase 1.
 
+## Mandatory baseline — systematic invocation
+
+Rule: section "Mandatory baseline — projects with user accounts" of `AGENTS.md` ([ADR 0083](../../../docs/adr/0083-baseline-for-projects-with-user-accounts.md)). Every project with user accounts passes this WCAG 2.1 AA audit (European Accessibility Act 2019/882) on each touched screen: signup, login, "My data", cancellation, legal pages. `team-dev --full` Phase C invokes it automatically in that case.
+
 ## Workflow
 
 ### Phase 1 — Accessibility context

@@ -2,8 +2,8 @@
 
 Structuring decisions of this ecosystem and the cross-cutting conventions applied to every project.
 
-- **81 ADRs** — 0001 to 0082 (0075 not yet ported from the source repo), one superseded (0032) and
-  two partially superseded (0048 §2 by 0062, 0020 branches and PR by 0079)
+- **82 ADRs** — 0001 to 0083 (0075 not yet ported from the source repo), one superseded (0032) and
+  three partially superseded (0048 §2 by 0062, 0020 branches and PR by 0079, 0070 by 0083)
 - A file duplicated under number 0025 (a leftover from renaming the canary word, ADR 0065) was
   removed on 2026-10-30 — its history stays documented in the amendment of
   [0025](0025-canary-instruction-drift-detection.md) itself, no information lost
@@ -82,6 +82,7 @@ Structuring decisions of this ecosystem and the cross-cutting conventions applie
 | [0079](0079-develop-main-workflow.md) | Git workflow: GitHub carries only `develop` and `main`, one `develop` → `main` PR for each batch (replaces 0020 for branches and PR) | accepted | pre-tool-use.sh, git-workflow, ship-chain, all repos |
 | [0080](0080-modern-web-guidance.md) | Up-to-date web guides: `modern-web-guidance` as a wrapper skill, pinned CLI, telemetry off, consent | accepted | modern-web-guidance, frontend-agent, team-dev |
 | [0082](0082-archify-and-code-cycles.md) | Nodes and loops of the code: `archify` as a wrapper of a pinned clone outside the repository, in-house `code-cycles` for PHP and C# | accepted | archify, code-cycles, team-dev, architecture-agent |
+| [0083](0083-baseline-for-projects-with-user-accounts.md) | Mandatory baseline for projects with user accounts: privacy policy, data deletion, cancellation, breach plan, accessibility, hashing (partially supersedes 0070) | accepted | All projects with accounts |
 
 ## Orchestration — agents and skills
 
@@ -142,5 +143,5 @@ Some ADRs complement each other and read together:
 - **Monorepo** — 0042 (duplication) + 0043 (test harness)
 - **Secrets & config** — 0002 (secrets) + 0026 (hooks) + 0058 (permissions)
 - **Git workflow** — 0020 (Conventional Commits) → 0079 (GitHub carries only develop and main) + 0073 (local validation before a push or a PR)
-- **Legal compliance** — 0069 (multi-jurisdiction `legal-pages`) → 0070 (`project-bootstrap-agent` bootstrap, complements 0056) → 0076 (shared `country.md`, `dpo-toolkit` register/DPIA)
+- **Legal compliance** — 0069 (multi-jurisdiction `legal-pages`) → 0070 (`project-bootstrap-agent` bootstrap, complements 0056) → 0076 (shared `country.md`, `dpo-toolkit` register/DPIA) → 0083 (mandatory baseline for projects with accounts)
 - **Perceived UX before production** — 0071 (responsiveness/confirmation) + 0072 (AI visitor simulation), both complementary to 0003/0005/0006/0011 without duplicating them
