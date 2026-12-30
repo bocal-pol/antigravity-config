@@ -183,6 +183,8 @@ Synthesize the overall impressions:
 
 ### Phase 3 — Generate — applying the DNA
 
+**New palette**: if no palette is available to extract (project without a visual identity, or only one primary color given), call the Skill tool with `golden-palette` and use its tokens in `design_system`. **⚠️ Fallback**: if unavailable → palette composed by hand, noted "contrast not checked".
+
 From the DNA JSON + provided content:
 
 **1. Build CSS Custom Properties from `design_system`:**
