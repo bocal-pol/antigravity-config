@@ -239,6 +239,8 @@ Call `angular-developer` or `react-developer` depending on the detected framewor
 
 **Scroll pages**: when the surface is a landing page, showcase page or hero (Persuade/Experience), call the Skill tool with `scroll-pages` before you code: one scroll pattern, one `requestAnimationFrame` loop, media in two cuts, `prefers-reduced-motion` respected, then the `scrollshot.mjs` capture at every checkpoint, desktop and phone, before delivery. If the `design-agent` spec (Phase 4b-0) exists, follow it. **⚠️ Fallback**: if it is not available → `⚠️ scroll-pages not available` and a classic page of sections.
 
+**Hero converts**: before shipping any hero (landing first, but also an Experience home page), call the Skill tool with `hero-conversion` on the final copy — headline, button, proof and image pass the 5-second test before the visual review pass (`ux-details-audit`, `impeccable`). If the `design-agent` spec already exists, check it was produced with this skill rather than redoing it. **⚠️ Fallback**: if it is not available → `⚠️ hero-conversion not available` and check the 5-second test by hand.
+
 **Open creative choices**: if neither `DESIGN.md` nor an upstream spec fixes the layout or the style, call the Skill tool with `antialgorithm` before you code, instead of delivering the first composition that comes to mind. **⚠️ Fallback**: if `antialgorithm` is not available → note `⚠️ antialgorithm not available` and offer the obvious choice first, then one alternative that differs in kind.
 
 **Modern web**: before you write HTML, CSS, or client JS for a platform capability (modal, popover,
